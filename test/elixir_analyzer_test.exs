@@ -53,14 +53,6 @@ defmodule ElixirAnalyzerTest do
               "params" => %{"actual" => "My_empty_module", "expected" => "MyEmptyModule"},
               "type" => "actionable"
             },
-            %{
-              "comment" => "elixir.solution.compiler_warnings",
-              "params" => %{
-                "warnings" =>
-                  "warning: module attribute @someUnusedModuleAttribute was set but never used\n  lib/two_fer.ex:2\n\n"
-              },
-              "type" => "actionable"
-            },
             %{"comment" => "elixir.solution.use_module_doc", "type" => "informative"},
             %{"comment" => "elixir.solution.indentation", "type" => "informative"},
             %{
@@ -192,14 +184,6 @@ defmodule ElixirAnalyzerTest do
               "params" => %{"actual" => "My_empty_module", "expected" => "MyEmptyModule"},
               "type" => "actionable"
             },
-            %{
-              "comment" => "elixir.solution.compiler_warnings",
-              "params" => %{
-                "warnings" =>
-                  "warning: module attribute @someUnusedModuleAttribute was set but never used\n  lib/two_fer.ex:2\n\n"
-              },
-              "type" => "actionable"
-            },
             %{"comment" => "elixir.solution.indentation", "type" => "informative"},
             %{
               "comment" => "elixir.solution.private_helper_functions",
@@ -286,37 +270,6 @@ defmodule ElixirAnalyzerTest do
               "type" => "informative"
             },
             %{"comment" => "elixir.solution.todo_comment", "type" => "informative"},
-            %{
-              "comment" => "elixir.general.feedback_request",
-              "type" => "informative",
-              "params" => %{
-                "mentoring_request_url" =>
-                  "https://exercism.org/tracks/elixir/exercises/lasagna/mentor_discussions"
-              }
-            }
-          ],
-          "summary" => "Check the comments for some suggestions. 📣"
-        }
-
-      assert Submission.to_json(analyzed_exercise) |> Jason.decode!() == expected_output
-    end
-
-    test "failing solution that uses deprecated modules" do
-      exercise = "lasagna"
-      path = "./test_data/lasagna/deprecated_modules/"
-      analyzed_exercise = ElixirAnalyzer.analyze_exercise(exercise, path, path, @options)
-
-      expected_output =
-        %{
-          "comments" => [
-            %{
-              "comment" => "elixir.solution.compiler_warnings",
-              "params" => %{
-                "warnings" =>
-                  "warning: Behaviour.defcallback/1 is deprecated. Use the @callback module attribute instead\n  lib/lasagna.ex:4:13\n\nwarning: HashDict.new/0 is deprecated. Use maps and the Map module instead\n  lib/lasagna.ex:7:14\n\nwarning: HashSet.member?/2 is deprecated. Use the MapSet module instead\n  lib/lasagna.ex:12:13\n\nwarning: HashSet.new/0 is deprecated. Use the MapSet module instead\n  lib/lasagna.ex:12:29\n\n"
-              },
-              "type" => "actionable"
-            },
             %{
               "comment" => "elixir.general.feedback_request",
               "type" => "informative",

@@ -453,7 +453,7 @@ defmodule ElixirAnalyzer.ExerciseTest.AssertCallTest do
   end
 
   test_exercise_analysis "function without parentheses doesn't get matched",
-    # Instead, we rely on the compiler warning
+    # Instead, the test runner reports the compiler warning
     comments: [
       "didn't find a local call to helper/0",
       "didn't find a local call to helper/0 within function/0"
