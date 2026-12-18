@@ -389,7 +389,7 @@ defmodule ElixirAnalyzer.ExerciseTest.AssertCall.IndirectCallTest do
         def main_function() do
         end
       end,
-      # function without parentheses doesn't get recognized (but compiler warning gets triggered)
+      # function without parentheses doesn't get recognized (but the test runner reports a compiler warning)
       defmodule AssertCallVerification do
         def main_function() do
           helper(".")

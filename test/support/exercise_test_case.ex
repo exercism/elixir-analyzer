@@ -114,11 +114,7 @@ defmodule ElixirAnalyzer.ExerciseTestCase do
             |> Enum.map(fn comment_details -> comment_details.comment end)
             |> Enum.reject(fn comment ->
               # Exclude common comment that's appended to all solutions that have negative comments
-              # There are too many compiler warnings in tests
-              comment in [
-                Constants.general_feedback_request(),
-                Constants.solution_compiler_warnings()
-              ]
+              comment == Constants.general_feedback_request()
             end)
 
           Enum.map(Keyword.keys(unquote(assertions)), fn
